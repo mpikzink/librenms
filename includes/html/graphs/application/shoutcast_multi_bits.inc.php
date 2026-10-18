@@ -1,6 +1,6 @@
 <?php
 
-$device = device_by_id_cache($vars['id']);
+$device = DeviceCache::get($vars['id']);
 
 $units = 'b';
 $total_units = 'B';
@@ -21,7 +21,7 @@ $colour_area_in = 'CDEB8B';
 $colour_area_out = 'C3D9FF';
 
 $rrd_list = [];
-$rrd_filenames = Rrd::getRrdFiles($device['hostname'], ['app', 'shoutcast', $app->app_id]);
+$rrd_filenames = Rrd::getRrdFiles($device->hostname, ['app', 'shoutcast', $app->app_id]);
 foreach ($rrd_filenames as $file) {
     $pieces = explode('-', basename($file, '.rrd'));
     $hostname = end($pieces);
